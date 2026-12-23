@@ -1,14 +1,14 @@
 using UnityEngine;
 
-namespace CryLM
+namespace BabyCryLM
 {
     public static class SettingsStore
     {
-        private const string KeyAge = "crylm.age";
-        private const string KeyCloud = "crylm.cloud.enabled";
-        private const string KeyEndpoint = "crylm.cloud.endpoint";
-        private const string KeyModel = "crylm.cloud.model";
-        private const string KeyApi = "crylm.cloud.key";
+        private const string KeyAge = "babycrylm.age";
+        private const string KeyCloud = "babycrylm.cloud.enabled";
+        private const string KeyEndpoint = "babycrylm.cloud.endpoint";
+        private const string KeyModel = "babycrylm.cloud.model";
+        private const string KeyApi = "babycrylm.cloud.key";
 
         public static readonly string[] AgeLabels = { "0–3 月", "3–6 月", "6–12 月", "12 月+" };
 
@@ -46,7 +46,7 @@ namespace CryLM
         {
             get
             {
-#if CRYLM_PLAY_STORE
+#if BABYCRYLM_PLAY_STORE
                 return false;
 #else
                 return CloudEnabled && !string.IsNullOrWhiteSpace(ApiKey) &&

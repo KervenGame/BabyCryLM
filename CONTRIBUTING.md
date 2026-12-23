@@ -1,11 +1,11 @@
 # Contributing
 
-Thanks for helping make CryLM more honest and useful.
+Thanks for helping make BabyCryLM more honest and useful.
 
 ## Before opening a PR
 
-- Run `CryLM → Validate Pipeline` in Unity and make sure it logs `VALIDATION_OK`.
-- If you change the feature vector, update **both** `Assets/Scripts/Audio/CryAnalyzer.cs` and `Tools/train_synthetic.py`, then retrain and commit the new model JSON.
+- Run `BabyCryLM → Validate Pipeline` in Unity and make sure it logs `VALIDATION_OK`.
+- If you change the feature vector, update **both** `Assets/Scripts/Audio/BabyCryAnalyzer.cs` and `Tools/train_synthetic.py`, then retrain and commit the new model JSON.
 - Do not add real baby audio to the repository. Do not claim clinical accuracy from synthetic benchmarks.
 - Keep the app offline by default. Any network feature must be opt-in and documented in `docs/PRIVACY.md`.
 

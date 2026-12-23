@@ -2,13 +2,13 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace CryLM
+namespace BabyCryLM
 {
-    public partial class CryLmApp
+    public partial class BabyCryLMApp
     {
         private void BuildUi()
         {
-            var canvasGo = new GameObject("CryLM Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvasGo = new GameObject("BabyCryLM Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasGo.transform.SetParent(transform, false);
             _canvas = canvasGo.GetComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -82,7 +82,7 @@ namespace CryLM
             header.sizeDelta = new Vector2(-60f, 132f);
             header.anchoredPosition = new Vector2(0f, -24f);
 
-            var title = Ui.Text("Title", header, "Cry<color=#FFB56B>LM</color>", 56, UiTheme.Ink,
+            var title = Ui.Text("Title", header, "Baby<color=#FFB56B>CryLM</color>", 56, UiTheme.Ink,
                 TextAnchor.MiddleLeft, FontStyle.Bold);
             title.rectTransform.anchorMin = new Vector2(0f, 0.44f);
             title.rectTransform.anchorMax = new Vector2(0.72f, 1f);
@@ -129,7 +129,7 @@ namespace CryLM
             BuildResultCard(resultCard);
 
             var disclaimer = Ui.Text("Disclaimer", content,
-                "CryLM 不是医疗设备，也不会诊断疾病。\n持续尖锐哭闹、发热或呼吸困难时，请及时联系医生。",
+                "BabyCryLM 不是医疗设备，也不会诊断疾病。\n持续尖锐哭闹、发热或呼吸困难时，请及时联系医生。",
                 20, UiTheme.Muted, TextAnchor.MiddleCenter);
             Ui.Size(disclaimer.gameObject, 84f);
         }

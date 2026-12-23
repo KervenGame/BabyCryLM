@@ -2,7 +2,7 @@
 
 ## 应用名称（30 字符以内）
 
-CryLM：哭声照护提示
+BabyCryLM：哭声照护提示
 
 ## 简短说明（80 字符以内）
 
@@ -10,9 +10,9 @@ CryLM：哭声照护提示
 
 ## 完整说明
 
-CryLM 是一个给照护者使用的婴儿哭声提示工具。录下 6 秒哭声，它会根据节奏、音高、能量和频谱，给出一个可能的需求方向、置信度、强度，以及一句可以直接读的照护提示。
+BabyCryLM 是一个给照护者使用的婴儿哭声提示工具。录下 6 秒哭声，它会根据节奏、音高、能量和频谱，给出一个可能的需求方向、置信度、强度，以及一句可以直接读的照护提示。
 
-它不会假装自己真的懂婴儿语言。当声音不够清楚或模型没有把握时，CryLM 会直接显示“暂时说不准”。
+它不会假装自己真的懂婴儿语言。当声音不够清楚或模型没有把握时，BabyCryLM 会直接显示“暂时说不准”。
 
 主要功能：
 
@@ -28,19 +28,19 @@ Google Play 版本完全离线，不包含云端润色，也不会发起网络�
 
 重要说明：
 
-CryLM 不是医疗设备，不能诊断疾病，也不能替代父母观察或医生。结果只是可能性，请结合宝宝的状态判断。持续尖锐哭闹、发热、呼吸困难或照护者直觉不对时，请及时联系医生或急救服务。
+BabyCryLM 不是医疗设备，不能诊断疾病，也不能替代父母观察或医生。结果只是可能性，请结合宝宝的状态判断。持续尖锐哭闹、发热、呼吸困难或照护者直觉不对时，请及时联系医生或急救服务。
 
-CryLM 是 MIT 许可的开源项目，源代码、模型卡和训练脚本可在 GitHub 查看：https://github.com/KervenGame/CryLM
+BabyCryLM 是 MIT 许可的开源项目，源代码、模型卡和训练脚本可在 GitHub 查看：https://github.com/KervenGame/BabyCryLM
 
-隐私政策：https://kervengame.github.io/CryLM/privacy-policy.html
+隐私政策：https://kervengame.github.io/BabyCryLM/privacy-policy.html
 
 ## 分类与标签
 
 - 应用类别：育儿（Parenting）
 - 标签：育儿、婴儿、哭声、离线、隐私
-- 联系邮箱：通过 https://github.com/KervenGame/CryLM/issues 联系
-- 网站：https://kervengame.github.io/CryLM/
-- 隐私政策：https://kervengame.github.io/CryLM/privacy-policy.html
+- 联系邮箱：通过 https://github.com/KervenGame/BabyCryLM/issues 联系
+- 网站：https://kervengame.github.io/BabyCryLM/
+- 隐私政策：https://kervengame.github.io/BabyCryLM/privacy-policy.html
 
 ## 图形素材
 

@@ -2,9 +2,9 @@ using System.Collections;
 using System.IO;
 using UnityEngine;
 
-namespace CryLM
+namespace BabyCryLM
 {
-    public partial class CryLmApp
+    public partial class BabyCryLMApp
     {
         private string _screenshotPath;
         private string _screenshotPage;
@@ -15,11 +15,11 @@ namespace CryLM
             bool demo = false;
             for (int i = 0; i < args.Length; i++)
             {
-                if (args[i] == "--crylm-demo") demo = true;
-                if (args[i].StartsWith("--crylm-screenshot="))
-                    _screenshotPath = args[i].Substring("--crylm-screenshot=".Length);
-                if (args[i].StartsWith("--crylm-screenshot-page="))
-                    _screenshotPage = args[i].Substring("--crylm-screenshot-page=".Length);
+                if (args[i] == "--babycrylm-demo") demo = true;
+                if (args[i].StartsWith("--babycrylm-screenshot="))
+                    _screenshotPath = args[i].Substring("--babycrylm-screenshot=".Length);
+                if (args[i].StartsWith("--babycrylm-screenshot-page="))
+                    _screenshotPage = args[i].Substring("--babycrylm-screenshot-page=".Length);
             }
             if (demo || !string.IsNullOrEmpty(_screenshotPath)) Application.runInBackground = true;
             if (demo) StartCoroutine(DemoRoutine());
@@ -33,7 +33,7 @@ namespace CryLM
             else if (_screenshotPage == "settings") OpenSettings();
             yield return new WaitForSecondsRealtime(1.6f);
             string path = _screenshotPath;
-            if (string.IsNullOrEmpty(path)) path = Path.Combine(Application.persistentDataPath, "crylm.png");
+            if (string.IsNullOrEmpty(path)) path = Path.Combine(Application.persistentDataPath, "babycrylm.png");
             string dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
             ScreenCapture.CaptureScreenshot(path, 1);

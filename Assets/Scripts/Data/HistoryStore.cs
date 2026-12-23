@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace CryLM
+namespace BabyCryLM
 {
     [Serializable]
     public class HistoryData
     {
-        public List<CryResult> items = new List<CryResult>();
+        public List<BabyCryResult> items = new List<BabyCryResult>();
     }
 
     public static class HistoryStore
@@ -16,10 +16,10 @@ namespace CryLM
         private static HistoryData _data;
         private static string PathFile
         {
-            get { return Path.Combine(Application.persistentDataPath, "crylm_history.json"); }
+            get { return Path.Combine(Application.persistentDataPath, "babycrylm_history.json"); }
         }
 
-        public static IReadOnlyList<CryResult> Items
+        public static IReadOnlyList<BabyCryResult> Items
         {
             get { EnsureLoaded(); return _data.items; }
         }
@@ -39,10 +39,10 @@ namespace CryLM
                 Debug.LogWarning("History read failed: " + ex.Message);
             }
             if (_data == null) _data = new HistoryData();
-            if (_data.items == null) _data.items = new List<CryResult>();
+            if (_data.items == null) _data.items = new List<BabyCryResult>();
         }
 
-        public static void Add(CryResult result)
+        public static void Add(BabyCryResult result)
         {
             EnsureLoaded();
             _data.items.Insert(0, result);
@@ -65,7 +65,7 @@ namespace CryLM
             }
         }
 
-        public static void Replace(CryResult result)
+        public static void Replace(BabyCryResult result)
         {
             EnsureLoaded();
             for (int i = 0; i < _data.items.Count; i++)

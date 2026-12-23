@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace CryLM
+namespace BabyCryLM
 {
     [RequireComponent(typeof(RectTransform))]
     public class SafeAreaFitter : MonoBehaviour

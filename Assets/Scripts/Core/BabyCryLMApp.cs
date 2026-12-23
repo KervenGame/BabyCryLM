@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace CryLM
+namespace BabyCryLM
 {
-    public partial class CryLmApp : MonoBehaviour
+    public partial class BabyCryLMApp : MonoBehaviour
     {
         private enum Mode { Idle, Listening, Analyzing, Result }
 
         private Canvas _canvas;
         private RectTransform _safe;
-        private CryRecorder _recorder;
+        private BabyCryRecorder _recorder;
         private RemoteNarrator _narrator;
 
         private Mode _mode = Mode.Idle;
-        private CryResult _lastResult;
+        private BabyCryResult _lastResult;
         private AcousticFeatures _lastFeatures;
         private float _recordEndsAt;
         private float _phase;
@@ -71,9 +71,9 @@ namespace CryLM
             Application.targetFrameRate = 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             UiTheme.Init();
-            CryClassifier.Load();
+            BabyCryClassifier.Load();
             HistoryStore.Items.ToString();
-            _recorder = gameObject.AddComponent<CryRecorder>();
+            _recorder = gameObject.AddComponent<BabyCryRecorder>();
             _narrator = new RemoteNarrator();
             BuildUi();
             SetMode(Mode.Idle);
@@ -217,7 +217,7 @@ namespace CryLM
         {
             SetMode(Mode.Analyzing);
             yield return new WaitForSecondsRealtime(0.25f);
-            var clip = DemoCryGenerator.Create();
+            var clip = BabyCryDemoGenerator.Create();
             yield return StartCoroutine(AnalyzeClip(clip, true));
         }
 
@@ -229,22 +229,22 @@ namespace CryLM
                 samples = new float[clip.samples * clip.channels];
                 clip.GetData(samples, 0);
             }
-            int rate = clip != null ? clip.frequency : CryAnalyzer.TargetRate;
+            int rate = clip != null ? clip.frequency : BabyCryAnalyzer.TargetRate;
             if (clip != null) Destroy(clip);
 
             yield return null;
             AcousticFeatures f;
             string error;
-            if (!CryAnalyzer.TryAnalyze(samples, rate, out f, out error))
+            if (!BabyCryAnalyzer.TryAnalyze(samples, rate, out f, out error))
             {
                 SetMode(_lastResult == null ? Mode.Idle : Mode.Result);
                 ShowToast(error);
                 yield break;
             }
 
-            float[] probs = CryClassifier.Predict(f);
-            string engine = CryClassifier.IsLoaded ? "crylm-edge" : "crylm-fallback";
-            var result = CryPhrasebook.Build(probs, f, SettingsStore.AgeGroup, engine);
+            float[] probs = BabyCryClassifier.Predict(f);
+            string engine = BabyCryClassifier.IsLoaded ? "babycrylm-edge" : "babycrylm-fallback";
+            var result = BabyCryPhrasebook.Build(probs, f, SettingsStore.AgeGroup, engine);
             if (demo) result.engine = engine;
             _lastFeatures = f;
             _lastResult = result;
@@ -259,14 +259,14 @@ namespace CryLM
             }
         }
 
-        private IEnumerator EnhanceInCloud(CryResult local, AcousticFeatures f)
+        private IEnumerator EnhanceInCloud(BabyCryResult local, AcousticFeatures f)
         {
             if (_statusText != null) _statusText.text = "云端正在润色这一句话…";
-            CryResult enriched = local;
+            BabyCryResult enriched = local;
             string error = null;
-            yield return _narrator.Enhance(local, f, delegate(CryResult r, string e) { enriched = r; error = e; });
+            yield return _narrator.Enhance(local, f, delegate(BabyCryResult r, string e) { enriched = r; error = e; });
             if (error != null) ShowToast(error);
-            if (enriched != null && _lastResult != null && enriched.id == _lastResult.id && enriched.engine == "crylm-cloud")
+            if (enriched != null && _lastResult != null && enriched.id == _lastResult.id && enriched.engine == "babycrylm-cloud")
             {
                 HistoryStore.Replace(enriched);
                 _lastResult = enriched;

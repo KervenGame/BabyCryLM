@@ -2,14 +2,14 @@
 
 ## 当前目标
 
-- 包名：`com.kervengame.crylm`
+- 包名：`com.kervengame.babycrylm`
 - 版本名：`1.0.0`
 - versionCode：`1`
 - targetSdk：**36**（Play 从 2026-08-31 起要求新应用和更新至少 API 36）
 - minSdk：`26`
 - ABI：`ARM64`（Google Play 版本）
 - 构建：Unity **6000.5.6f1**
-- AAB：`dist/CryLM-1.0.0.aab`
+- AAB：`dist/BabyCryLM-1.0.0.aab`
 - 签名：upload key，加上 Google Play App Signing
 - Play 构建：完全离线，隐藏云端润色入口
 
@@ -20,17 +20,17 @@
 
 1. 使用 KervenGame 的 Play Console 开发者账号。
 2. 创建应用：
-   - 应用名称：`CryLM：哭声照护提示`
+   - 应用名称：`BabyCryLM：哭声照护提示`
    - 默认语言：`中文（简体）`
    - 应用或游戏：**应用**
    - 免费/付费：**免费**
-3. 包名必须是 `com.kervengame.crylm`。包名创建后不可更改。
+3. 包名必须是 `com.kervengame.babycrylm`。包名创建后不可更改。
 4. 接受 Play App Signing。不要上传 `.signing/` 里的私钥作为 Play 签名密钥；上传 AAB 时使用 upload key。
 
 ## 2. 上传 AAB
 
 1. 先进入 **测试 → 内部测试**。
-2. 创建新版本，上传 `dist/CryLM-1.0.0.aab`。
+2. 创建新版本，上传 `dist/BabyCryLM-1.0.0.aab`。
 3. 版本说明建议：
 
 ```text
@@ -51,9 +51,9 @@
 - 特色图片：`docs/play/feature-1024x500.png`
 - 截图 1：`docs/play/screenshot-result-1080x1920.png`
 - 截图 2：`docs/play/screenshot-settings-1080x1920.png`
-- 隐私政策：https://kervengame.github.io/CryLM/privacy-policy.html
-- 网站：https://kervengame.github.io/CryLM/
-- 联系：https://github.com/KervenGame/CryLM/issues
+- 隐私政策：https://kervengame.github.io/BabyCryLM/privacy-policy.html
+- 网站：https://kervengame.github.io/BabyCryLM/
+- 联系：https://github.com/KervenGame/BabyCryLM/issues
 
 截图要求：至少 2 张手机截图，建议 1080×1920，9:16。商店图形不要出现“诊断”“治疗”“保证准确”等医疗承诺。
 
@@ -64,7 +64,7 @@
 填写：
 
 ```text
-https://kervengame.github.io/CryLM/privacy-policy.html
+https://kervengame.github.io/BabyCryLM/privacy-policy.html
 ```
 
 ### App access
@@ -94,7 +94,7 @@ https://kervengame.github.io/CryLM/privacy-policy.html
 - 是否面向儿童设计：**否**
 - 是否加入 Designed for Families：**否**
 
-理由：CryLM 是给成年照护者的辅助工具，不是儿童应用；Play 版本不收集儿童数据。
+理由：BabyCryLM 是给成年照护者的辅助工具，不是儿童应用；Play 版本不收集儿童数据。
 
 ### News app
 
@@ -136,9 +136,9 @@ Google Play 对较新的个人开发者账号可能要求先完成封闭测试�
 
 ## 6. 发布前检查
 
-- [ ] `dist/CryLM-1.0.0.aab` 已用 upload key 签名
+- [ ] `dist/BabyCryLM-1.0.0.aab` 已用 upload key 签名
 - [ ] AAB 的 targetSdk 为 36
-- [ ] 包名 `com.kervengame.crylm` 正确
+- [ ] 包名 `com.kervengame.babycrylm` 正确
 - [ ] 版本号未与 Play 上已有版本冲突
 - [ ] Play 版本没有云端 API Key 输入框
 - [ ] APK/AAB 中没有提交 `.signing/` 或任何真实密钥
@@ -155,6 +155,6 @@ Google Play 对较新的个人开发者账号可能要求先完成封闭测试�
 | 声称能“翻译”婴儿语言或诊断疼痛 | 商店文案改为“可能需求 / 照护提示”，并保留免责声明 |
 | Data safety 与云端功能不一致 | Play 版本关闭云端入口；如恢复，重新申报 |
 | targetSdk 低于 36 | 使用 Unity 6000.5.6f1 的 AAB，构建后检查 targetSdk |
-| 上传了 debug 签名 | 使用 `CryLM.Editor.CryLmProjectBuilder.BuildPlayBundle` |
+| 上传了 debug 签名 | 使用 `BabyCryLM.Editor.BabyCryLMProjectBuilder.BuildPlayBundle` |
 | 缺少隐私政策 | 启用 GitHub Pages，使用上面的 HTTPS URL |
 | 面向儿童但未申报 Families | 目标受众选 18+，不加入 Families |

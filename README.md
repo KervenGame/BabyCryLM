@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/hero.png" alt="CryLM — baby cry translator" width="100%">
+<img src="docs/hero.png" alt="BabyCryLM — baby cry translator" width="100%">
 
-# CryLM
+# BabyCryLM
 
 **把婴儿哭声，翻译成一句人类能懂的话。**<br>
 一个完全离线可用的 Unity Android 应用：录 6 秒哭声，提取声学特征，猜一个照护需求，再用一句温柔的中文说出来。
@@ -12,7 +12,7 @@
 [![License](https://img.shields.io/badge/license-MIT-F7F2EA?style=flat-square)](LICENSE)
 [![Offline first](https://img.shields.io/badge/audio-never%20uploaded-7BE0C3?style=flat-square)](#隐私)
 
-[下载 APK](https://github.com/KervenGame/CryLM/releases/latest) ·
+[下载 APK](https://github.com/KervenGame/BabyCryLM/releases/latest) ·
 [Google Play 上架清单](docs/PLAY_STORE.md) ·
 [签名](docs/RELEASE_SIGNING.md) ·
 [架构](docs/ARCHITECTURE.md) ·
@@ -23,8 +23,8 @@
 </div>
 
 > [!IMPORTANT]
-> **CryLM 不是医疗设备，也不是“婴儿语翻译器”。**
-> 婴儿哭声没有固定的单词表。CryLM 只根据节奏、音高、能量和频谱，给出一个**可能性**和可执行的照护提示；不确定时它会直接说“说不准”。持续尖锐哭闹、发热、呼吸困难或你直觉不对时，请及时联系医生。
+> **BabyCryLM 不是医疗设备，也不是“婴儿语翻译器”。**
+> 婴儿哭声没有固定的单词表。BabyCryLM 只根据节奏、音高、能量和频谱，给出一个**可能性**和可执行的照护提示；不确定时它会直接说“说不准”。持续尖锐哭闹、发热、呼吸困难或你直觉不对时，请及时联系医生。
 
 ---
 
@@ -44,11 +44,11 @@
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshot-home.png" alt="CryLM Android result screen" width="100%"></td>
+<td width="50%"><img src="docs/screenshot-home.png" alt="BabyCryLM Android result screen" width="100%"></td>
 <td width="50%">
 
 ```text
-哭声 → 预处理 → 18 维声学特征 → CryNet-Edge
+哭声 → 预处理 → 18 维声学特征 → BabyCryNet-Edge
      → 8 类概率 → 年龄先验 → 置信度/强度
      → 一句人话 + 照护提示
 ```
@@ -61,7 +61,7 @@
 
 ### 安装 APK
 
-到 [最新 Release](https://github.com/KervenGame/CryLM/releases/latest) 下载 `CryLM-1.0.0.apk`，允许“安装未知来源应用”，安装后授予麦克风权限即可。
+到 [最新 Release](https://github.com/KervenGame/BabyCryLM/releases/latest) 下载 `BabyCryLM-1.0.0.apk`，允许“安装未知来源应用”，安装后授予麦克风权限即可。
 
 首次没有真实哭声时，点首页的 **“没有哭声？试试示例”**，会跑一段内置的合成饥饿哭声，用来验证整条链路。
 
@@ -71,13 +71,13 @@
 
 ```powershell
 # Google Play AAB（targetSdk 36，upload key 签名）
-Unity.exe -batchmode -nographics -projectPath . -executeMethod CryLM.Editor.CryLmProjectBuilder.BuildPlayBundle -logFile Logs/build-play-aab.log -quit
+Unity.exe -batchmode -nographics -projectPath . -executeMethod BabyCryLM.Editor.BabyCryLMProjectBuilder.BuildPlayBundle -logFile Logs/build-play-aab.log -quit
 
 # AAB 输出：
-# dist/CryLM-1.0.0.aab
+# dist/BabyCryLM-1.0.0.aab
 ```
 
-也可以打开 Unity 后使用菜单 `CryLM → Build Play AAB`，或 `CryLM → Build Signed Release APK`。签名和 Play Console 步骤见 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md) 与 [docs/PLAY_STORE.md](docs/PLAY_STORE.md)。
+也可以打开 Unity 后使用菜单 `BabyCryLM → Build Play AAB`，或 `BabyCryLM → Build Signed Release APK`。签名和 Play Console 步骤见 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md) 与 [docs/PLAY_STORE.md](docs/PLAY_STORE.md)。
 
 ### 重新训练边缘模型
 
@@ -86,7 +86,7 @@ python -m pip install numpy scikit-learn
 python Tools/train_synthetic.py --per-class 320
 ```
 
-模型会写到 `Assets/Resources/Models/crylm_model.json`，Unity 启动时直接加载。训练数据全部由 `Tools/train_synthetic.py` 合成，**不包含任何真实婴儿录音**。
+模型会写到 `Assets/Resources/Models/babycrylm_model.json`，Unity 启动时直接加载。训练数据全部由 `Tools/train_synthetic.py` 合成，**不包含任何真实婴儿录音**。
 
 ## Google Play 版本
 
@@ -102,7 +102,7 @@ python Tools/train_synthetic.py --per-class 320
 flowchart LR
     A[手机麦克风<br/>6 秒] --> B[裁剪有效哭声<br/>16 kHz]
     B --> C[18 维声学特征<br/>节奏 / 音高 / 频谱]
-    C --> D[CryNet-Edge<br/>18 → 32 → 8]
+    C --> D[BabyCryNet-Edge<br/>18 → 32 → 8]
     D --> E[年龄先验 + 置信度]
     E --> F{足够确定?}
     F -- 是 --> G[一句人话 + 强度]
@@ -121,11 +121,11 @@ flowchart LR
 | 音高 | 基频均值/标准差、有声比例、自相关谐和度 |
 | 频谱 | 质心、质心标准差、85% rolloff、平坦度、频谱通量、低频/中频/高频能量比 |
 
-### CryNet-Edge
+### BabyCryNet-Edge
 
 - 一个 18 → 32 → 8 的轻量 MLP，约 900 个参数。
 - 纯 C# 前向推理，无 ONNX、无原生插件、无网络依赖。
-- 模型 JSON 就放在 `Assets/Resources/Models/crylm_model.json`，可直接审计。
+- 模型 JSON 就放在 `Assets/Resources/Models/babycrylm_model.json`，可直接审计。
 - 温度校准后的输出再接一层很轻的月龄先验。
 
 ## 基准结果（只对合成数据有效）
@@ -156,7 +156,7 @@ Assets/
   Editor/                场景与 Android 构建、离线验证
   Resources/
     Fonts/               子集化的 Noto Sans CJK
-    Models/              CryNet-Edge 权重
+    Models/              BabyCryNet-Edge 权重
   Scripts/
     Audio/               录音、重采样、FFT、特征提取
     Cloud/               可选云端润色

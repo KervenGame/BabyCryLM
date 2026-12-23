@@ -4,21 +4,21 @@ using UnityEditor;
 using UnityEditor.Android;
 using UnityEngine;
 
-namespace CryLM.Editor
+namespace BabyCryLM.Editor
 {
     /// <summary>
     /// The Google Play build is offline-only. Unity still emits an INTERNET permission
     /// because the optional cloud class exists in the assembly, so remove it after
     /// Gradle generates the launcher manifest.
     /// </summary>
-    public class CryLmPlayManifestPostprocessor : IPostGenerateGradleAndroidProject
+    public class BabyCryLMPlayManifestPostprocessor : IPostGenerateGradleAndroidProject
     {
         public int callbackOrder { get { return 100; } }
 
         public void OnPostGenerateGradleAndroidProject(string path)
         {
             string defines = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Android);
-            if (!defines.Contains("CRYLM_PLAY_STORE"))
+            if (!defines.Contains("BABYCRYLM_PLAY_STORE"))
                 return;
 
             string manifest = Path.Combine(path, "src", "main", "AndroidManifest.xml");

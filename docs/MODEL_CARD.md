@@ -1,8 +1,8 @@
-# Model card — CryNet-Edge 1.0
+# Model card — BabyCryNet-Edge 1.0
 
 ## Summary
 
-CryNet-Edge is a tiny on-device intent classifier for **synthetic cry-like audio**. It outputs a probability distribution over eight care-need labels. It is included as an engineering demonstration, not as evidence that baby cries can be reliably decoded.
+BabyCryNet-Edge is a tiny on-device intent classifier for **synthetic cry-like audio**. It outputs a probability distribution over eight care-need labels. It is included as an engineering demonstration, not as evidence that baby cries can be reliably decoded.
 
 ## Intended use
 

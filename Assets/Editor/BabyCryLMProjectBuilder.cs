@@ -6,30 +6,30 @@ using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-namespace CryLM.Editor
+namespace BabyCryLM.Editor
 {
-    public static class CryLmProjectBuilder
+    public static class BabyCryLMProjectBuilder
     {
         private const string ScenePath = "Assets/Scenes/Main.unity";
 
-        [MenuItem("CryLM/Setup Project")]
+        [MenuItem("BabyCryLM/Setup Project")]
         public static void SetupProject()
         {
             Directory.CreateDirectory("Assets/Scenes");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            var app = new GameObject("CryLM");
-            app.AddComponent<CryLmApp>();
+            var app = new GameObject("BabyCryLM");
+            app.AddComponent<BabyCryLMApp>();
             EditorSceneManager.SaveScene(scene, ScenePath);
 
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
 
             PlayerSettings.companyName = "KervenGame";
-            PlayerSettings.productName = "CryLM";
+            PlayerSettings.productName = "BabyCryLM";
             PlayerSettings.bundleVersion = "1.0.0";
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.use32BitDisplayBuffer = true;
             PlayerSettings.colorSpace = ColorSpace.Gamma;
-            PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.kervengame.crylm");
+            PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.kervengame.babycrylm");
             PlayerSettings.Android.bundleVersionCode = 1;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel36;
@@ -45,7 +45,7 @@ namespace CryLM.Editor
             ConfigureIcon();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("CryLM project configured.");
+            Debug.Log("BabyCryLM project configured.");
         }
 
         private static void ConfigureIcon()
@@ -71,7 +71,7 @@ namespace CryLM.Editor
             }
         }
 
-        [MenuItem("CryLM/Build Windows Screenshot Build")]
+        [MenuItem("BabyCryLM/Build Windows Screenshot Build")]
         public static void BuildWindowsScreenshotBuild()
         {
             SetupProject();
@@ -79,28 +79,28 @@ namespace CryLM.Editor
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { ScenePath },
-                locationPathName = "Builds/Windows/CryLM.exe",
+                locationPathName = "Builds/Windows/BabyCryLM.exe",
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.None
             };
             var report = BuildPipeline.BuildPlayer(options);
-            Debug.Log("WINDOWS_BUILD=" + report.summary.result + " path=" + Path.GetFullPath("Builds/Windows/CryLM.exe"));
+            Debug.Log("WINDOWS_BUILD=" + report.summary.result + " path=" + Path.GetFullPath("Builds/Windows/BabyCryLM.exe"));
             EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 7);
         }
-        [MenuItem("CryLM/Build Windows Play Screenshot Build")]
+        [MenuItem("BabyCryLM/Build Windows Play Screenshot Build")]
         public static void BuildWindowsPlayScreenshotBuild()
         {
             string old = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Standalone);
             try
             {
                 PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.Standalone,
-                    string.IsNullOrEmpty(old) ? "CRYLM_PLAY_STORE" : old + ";CRYLM_PLAY_STORE");
+                    string.IsNullOrEmpty(old) ? "BABYCRYLM_PLAY_STORE" : old + ";BABYCRYLM_PLAY_STORE");
                 SetupProject();
                 Directory.CreateDirectory("Builds/Windows");
                 var options = new BuildPlayerOptions
                 {
                     scenes = new[] { ScenePath },
-                    locationPathName = "Builds/Windows/CryLM.exe",
+                    locationPathName = "Builds/Windows/BabyCryLM.exe",
                     target = BuildTarget.StandaloneWindows64,
                     options = BuildOptions.None
                 };
@@ -114,13 +114,13 @@ namespace CryLM.Editor
             }
         }
 
-        [MenuItem("CryLM/Build Play AAB")]
+        [MenuItem("BabyCryLM/Build Play AAB")]
         public static void BuildPlayBundle()
         {
             BuildAndroidRelease(true);
         }
 
-        [MenuItem("CryLM/Build Signed Release APK")]
+        [MenuItem("BabyCryLM/Build Signed Release APK")]
         public static void BuildSignedReleaseApk()
         {
             BuildAndroidRelease(false);
@@ -144,7 +144,7 @@ namespace CryLM.Editor
                 EditorUserBuildSettings.buildAppBundle = appBundle;
 
                 Directory.CreateDirectory("dist");
-                string output = appBundle ? "dist/CryLM-1.0.0.aab" : "dist/CryLM-1.0.0-release.apk";
+                string output = appBundle ? "dist/BabyCryLM-1.0.0.aab" : "dist/BabyCryLM-1.0.0-release.apk";
                 var options = new BuildPlayerOptions
                 {
                     scenes = new[] { ScenePath },
@@ -177,8 +177,8 @@ namespace CryLM.Editor
         {
             string old = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Android);
             var list = new List<string>(old.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
-            list.Remove("CRYLM_PLAY_STORE");
-            if (enabled) list.Add("CRYLM_PLAY_STORE");
+            list.Remove("BABYCRYLM_PLAY_STORE");
+            if (enabled) list.Add("BABYCRYLM_PLAY_STORE");
             PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.Android, string.Join(";", list));
             return old;
         }
@@ -228,7 +228,7 @@ namespace CryLM.Editor
             Debug.Log("Release signing configured for alias " + keyAlias + ".");
         }
 
-        [MenuItem("CryLM/Build Android APK")]
+        [MenuItem("BabyCryLM/Build Android APK")]
         public static void BuildAndroid()
         {
             try
@@ -237,7 +237,7 @@ namespace CryLM.Editor
                 SetPlayStoreDefine(false);
                 PlayerSettings.Android.forceInternetPermission = true;
                 Directory.CreateDirectory("Builds/Android");
-                string output = "Builds/Android/CryLM-1.0.0.apk";
+                string output = "Builds/Android/BabyCryLM-1.0.0.apk";
                 var options = new BuildPlayerOptions
                 {
                     scenes = new[] { ScenePath },

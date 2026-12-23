@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace CryLM
+namespace BabyCryLM
 {
     public static class UiTheme
     {
@@ -31,7 +31,7 @@ namespace CryLM
         {
             if (Ready) return;
             Ready = true;
-            Font = Resources.Load<Font>("Fonts/CryLmSans");
+            Font = Resources.Load<Font>("Fonts/BabyCryLMSans");
             if (Font == null)
             {
                 Font = Font.CreateDynamicFontFromOSFont(
@@ -131,7 +131,7 @@ namespace CryLM
             {
                 wrapMode = TextureWrapMode.Clamp,
                 filterMode = FilterMode.Bilinear,
-                name = "CryLM_UI_Sprite"
+                name = "BabyCryLM_UI_Sprite"
             };
         }
     }

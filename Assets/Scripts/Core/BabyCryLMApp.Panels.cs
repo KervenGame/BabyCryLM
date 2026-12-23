@@ -2,9 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace CryLM
+namespace BabyCryLM
 {
-    public partial class CryLmApp
+    public partial class BabyCryLMApp
     {
         private void BuildResultCard(Image card)
         {
@@ -129,7 +129,7 @@ namespace CryLM
             _resultGroup.SetActive(false);
         }
 
-        private void DisplayResult(CryResult result)
+        private void DisplayResult(BabyCryResult result)
         {
             if (result == null) return;
             _emptyGroup.SetActive(false);
@@ -140,11 +140,11 @@ namespace CryLM
             _resultCues.text = "我听见：" + result.cues;
             _resultTip.text = "可以试试：" + result.tip;
             _resultTip.color = result.urgent ? UiTheme.Danger : UiTheme.InkDim;
-            string engine = result.engine == "crylm-cloud"
+            string engine = result.engine == "babycrylm-cloud"
                 ? "云端润色 · 仅发送声学摘要"
                 : "离线模型 · 音频未离开设备";
             _resultMeta.text = "把握 " + Mathf.RoundToInt(result.confidence * 100f) + "%  ·  强度 " +
-                               CryPhrasebook.IntensityLabel(result.intensity) + "  ·  " + engine;
+                               BabyCryPhrasebook.IntensityLabel(result.intensity) + "  ·  " + engine;
 
             Color c = IntentColor(result.intent);
             _glyphBadge.color = result.urgent ? UiTheme.Danger : c;

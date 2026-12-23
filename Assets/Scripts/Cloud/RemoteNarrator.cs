@@ -4,7 +4,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace CryLM
+namespace BabyCryLM
 {
     [Serializable]
     public class ChatMessage
@@ -46,7 +46,7 @@ namespace CryLM
     /// </summary>
     public class RemoteNarrator
     {
-        public IEnumerator Enhance(CryResult local, AcousticFeatures f, Action<CryResult, string> done)
+        public IEnumerator Enhance(BabyCryResult local, AcousticFeatures f, Action<BabyCryResult, string> done)
         {
             if (!SettingsStore.CanUseCloud || local == null)
             {
@@ -55,12 +55,12 @@ namespace CryLM
             }
 
             string prompt =
-                "你是 CryLM 的措辞助手，不是医生。下面是一段婴儿哭声的本地声学分析结果。" +
+                "你是 BabyCryLM 的措辞助手，不是医生。下面是一段婴儿哭声的本地声学分析结果。" +
                 "请把判断改写成一句温柔、简短、不制造恐慌的中文第一人称话语，并给一个可执行的照护提示。" +
                 "必须明确这是可能性，不能诊断疾病；若涉及疼痛，提醒必要时就医。" +
                 "只返回 JSON：{\"phrase\":\"...\",\"tip\":\"...\"}。\n" +
                 "本地判断：" + local.label + "；置信度：" + Mathf.RoundToInt(local.confidence * 100) + "%；" +
-                "强度：" + CryPhrasebook.IntensityLabel(local.intensity) + "；" +
+                "强度：" + BabyCryPhrasebook.IntensityLabel(local.intensity) + "；" +
                 "特征：时长 " + f.duration.ToString("0.0") + " 秒，RMS " + f.rms.ToString("0.000") +
                 "，基频 " + f.pitch.ToString("0") + " Hz，爆发率 " + f.burstRate.ToString("0.0") +
                 " 次/秒，停顿比 " + f.pauseRatio.ToString("0.00") + "，频谱质心 " + f.centroid.ToString("0") + " Hz。";
@@ -112,7 +112,7 @@ namespace CryLM
                     enriched.phrase = Clean(narration.phrase, 70);
                     if (!string.IsNullOrWhiteSpace(narration.tip))
                         enriched.tip = Clean(narration.tip, 140);
-                    enriched.engine = "crylm-cloud";
+                    enriched.engine = "babycrylm-cloud";
                     done(enriched, null);
                 }
                 catch (Exception ex)

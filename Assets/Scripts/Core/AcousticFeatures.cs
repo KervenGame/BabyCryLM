@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace CryLM
+namespace BabyCryLM
 {
     /// <summary>
     /// The compact acoustic contract shared by the Unity runtime and Tools/train_synthetic.py.

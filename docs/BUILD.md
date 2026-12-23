@@ -24,7 +24,7 @@ In the editor, microphone permission is granted by the OS; on Android it is requ
 
 ```powershell
 Unity.exe -batchmode -nographics -projectPath . `
-  -executeMethod CryLM.Editor.CryLmValidation.Validate -quit `
+  -executeMethod BabyCryLM.Editor.BabyCryLMValidation.Validate -quit `
   -logFile Logs/validate.log
 ```
 
@@ -36,31 +36,31 @@ Create the local upload keystore once (see `docs/RELEASE_SIGNING.md`), then:
 
 ```powershell
 Unity.exe -batchmode -nographics -projectPath . `
-  -executeMethod CryLM.Editor.CryLmProjectBuilder.BuildPlayBundle `
+  -executeMethod BabyCryLM.Editor.BabyCryLMProjectBuilder.BuildPlayBundle `
   -logFile Logs/build-play-aab.log -quit
 ```
 
-Output: `dist/CryLM-1.0.0.aab`.
+Output: `dist/BabyCryLM-1.0.0.aab`.
 
 The Play builder sets:
 
-- package: `com.kervengame.crylm`
+- package: `com.kervengame.babycrylm`
 - target SDK 36
 - min SDK 26
 - ARM64 only
 - IL2CPP release
-- `CRYLM_PLAY_STORE` define: cloud UI hidden, no network
+- `BABYCRYLM_PLAY_STORE` define: cloud UI hidden, no network
 - upload-key signing from `.signing/keystore.properties`
 
 ## Build a signed release APK (side-loading / QA)
 
 ```powershell
 Unity.exe -batchmode -nographics -projectPath . `
-  -executeMethod CryLM.Editor.CryLmProjectBuilder.BuildSignedReleaseApk `
+  -executeMethod BabyCryLM.Editor.BabyCryLMProjectBuilder.BuildSignedReleaseApk `
   -logFile Logs/build-release-apk.log -quit
 ```
 
-Output: `dist/CryLM-1.0.0-release.apk`.
+Output: `dist/BabyCryLM-1.0.0-release.apk`.
 
 The x86_64 slice exists so the APK can run in an emulator. For a store release, you can remove x86_64 and use a proper release keystore.
 

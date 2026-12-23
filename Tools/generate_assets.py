@@ -73,14 +73,14 @@ sd.rounded_rectangle((200, 260, 620, 680), radius=96, fill=(0,0,0,150))
 shadow = shadow.filter(ImageFilter.GaussianBlur(38))
 hero = Image.alpha_composite(hero, shadow)
 hero.paste(icon, (200, 250))
-font_path = ROOT / 'Assets/Resources/Fonts/CryLmSans.otf'
+font_path = ROOT / 'Assets/Resources/Fonts/BabyCryLMSans.otf'
 if font_path.exists():
     title_font = ImageFont.truetype(str(font_path), 128)
     cn_font = ImageFont.truetype(str(font_path), 38)
     en_font = ImageFont.truetype(str(font_path), 26)
     small_font = ImageFont.truetype(str(font_path), 22)
     hd = ImageDraw.Draw(hero)
-    hd.text((760, 295), 'CryLM', font=title_font, fill=(247, 242, 234))
+    hd.text((760, 295), 'BabyCryLM', font=title_font, fill=(247, 242, 234))
     hd.text((765, 455), '把哭声，翻译成一句人话。', font=cn_font, fill=(247, 181, 107))
     hd.text((765, 525), 'An offline-first baby cry translator for Android.', font=en_font, fill=(185, 198, 212))
     hd.rounded_rectangle((765, 600, 1335, 606), radius=3, fill=(123, 224, 195, 190))

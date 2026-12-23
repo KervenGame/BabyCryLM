@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train a tiny CryNet classifier on synthetic cry-like audio.
+"""Train a tiny BabyCryNet classifier on synthetic cry-like audio.
 
 This is an engineering smoke test, not a clinical model. It exists so the Unity
 app has a real, reproducible on-device network and so its feature contract has a
@@ -332,7 +332,7 @@ def main():
         "layers": layers,
         "trainingNote": "Synthetic-only engineering check. Not clinically validated and not medical advice.",
     }
-    out = ROOT / "Assets/Resources/Models/crylm_model.json"
+    out = ROOT / "Assets/Resources/Models/babycrylm_model.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(model, ensure_ascii=False, indent=2), encoding="utf-8")
     (ROOT / "Tools/model_metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")

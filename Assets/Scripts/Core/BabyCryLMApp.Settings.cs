@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace CryLM
+namespace BabyCryLM
 {
-    public partial class CryLmApp
+    public partial class BabyCryLMApp
     {
         private void BuildSettings()
         {
@@ -22,7 +22,7 @@ namespace CryLM
             pr.anchorMin = pr.anchorMax = new Vector2(0.5f, 0.5f);
             pr.pivot = new Vector2(0.5f, 0.5f);
             pr.anchoredPosition = Vector2.zero;
-#if CRYLM_PLAY_STORE
+#if BABYCRYLM_PLAY_STORE
             pr.sizeDelta = new Vector2(966f, 1280f);
 #else
             pr.sizeDelta = new Vector2(966f, 1560f);
@@ -80,7 +80,7 @@ namespace CryLM
             }
 
             Ui.Spacer(content, 10f);
-#if CRYLM_PLAY_STORE
+#if BABYCRYLM_PLAY_STORE
             AddLabel(content, "完全离线", 30, UiTheme.Ink, FontStyle.Bold);
             var offline = Ui.Panel(content, UiTheme.Alpha(UiTheme.MintDeep, 0.16f), false);
             Ui.Size(offline.gameObject, 150f);
@@ -131,7 +131,7 @@ namespace CryLM
 
             var policy = Ui.Button(content, "打开在线隐私政策", UiTheme.Card, UiTheme.Mint, 22);
             Ui.Size(policy.gameObject, 62f);
-            policy.onClick.AddListener(delegate { Application.OpenURL("https://kervengame.github.io/CryLM/privacy-policy.html"); });
+            policy.onClick.AddListener(delegate { Application.OpenURL("https://kervengame.github.io/BabyCryLM/privacy-policy.html"); });
 
             var clear = Ui.Button(content, "清空本机历史记录", UiTheme.Alpha(UiTheme.Danger, 0.16f), UiTheme.Danger, 22);
             Ui.Size(clear.gameObject, 64f);
@@ -155,7 +155,7 @@ namespace CryLM
         private void OpenSettings()
         {
             if (_settingsOverlay == null) return;
-#if !CRYLM_PLAY_STORE
+#if !BABYCRYLM_PLAY_STORE
             if (_endpointInput != null) _endpointInput.text = SettingsStore.Endpoint;
             if (_modelInput != null) _modelInput.text = SettingsStore.Model;
             if (_keyInput != null) _keyInput.text = SettingsStore.ApiKey;
@@ -167,7 +167,7 @@ namespace CryLM
         private void CloseSettings()
         {
             if (_settingsOverlay == null || !_settingsOverlay.activeSelf) return;
-#if !CRYLM_PLAY_STORE
+#if !BABYCRYLM_PLAY_STORE
             if (_endpointInput != null) SettingsStore.Endpoint = CleanInput(_endpointInput.text, "https://api.openai.com/v1/chat/completions");
             if (_modelInput != null) SettingsStore.Model = CleanInput(_modelInput.text, "gpt-4o-mini");
             if (_keyInput != null) SettingsStore.ApiKey = (_keyInput.text ?? "").Trim();

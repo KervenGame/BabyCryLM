@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace CryLM
+namespace BabyCryLM
 {
     public static class Ui
     {
