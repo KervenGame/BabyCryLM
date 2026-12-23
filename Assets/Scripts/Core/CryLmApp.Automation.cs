@@ -1,0 +1,39 @@
+using System.Collections;
+using System.IO;
+using UnityEngine;
+
+namespace CryLM
+{
+    public partial class CryLmApp
+    {
+        private string _screenshotPath;
+
+        private void Start()
+        {
+            string[] args = System.Environment.GetCommandLineArgs();
+            bool demo = false;
+            for (int i = 0; i < args.Length; i++)
+            {
+                if (args[i] == "--crylm-demo") demo = true;
+                if (args[i].StartsWith("--crylm-screenshot="))
+                    _screenshotPath = args[i].Substring("--crylm-screenshot=".Length);
+            }
+            if (demo || !string.IsNullOrEmpty(_screenshotPath)) Application.runInBackground = true;
+            if (demo) StartCoroutine(DemoRoutine());
+            if (!string.IsNullOrEmpty(_screenshotPath)) StartCoroutine(ScreenshotRoutine());
+        }
+
+        private IEnumerator ScreenshotRoutine()
+        {
+            yield return new WaitForSecondsRealtime(3.2f);
+            string path = _screenshotPath;
+            if (string.IsNullOrEmpty(path)) path = Path.Combine(Application.persistentDataPath, "crylm.png");
+            string dir = Path.GetDirectoryName(path);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            ScreenCapture.CaptureScreenshot(path, 1);
+            yield return new WaitForSecondsRealtime(0.8f);
+            Debug.Log("SCREENSHOT=" + Path.GetFullPath(path));
+            Application.Quit();
+        }
+    }
+}
