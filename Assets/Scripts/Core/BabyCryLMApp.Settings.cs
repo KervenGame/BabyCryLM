@@ -79,6 +79,58 @@ namespace BabyCryLM
                 _ageButtonLabels[i] = b.GetComponentInChildren<Text>();
             }
 
+            Ui.Spacer(content, 4f);
+            AddLabel(content, "录音方式", 30, UiTheme.Ink, FontStyle.Bold);
+            var modeHint = AddLabel(content, "点按：录满固定时长自动结束。按住：松手时结束。", 21, UiTheme.Muted);
+            Ui.Size(modeHint.gameObject, 34f);
+
+            var modeRow = Ui.Rect("RecordModeRow", content);
+            Ui.Size(modeRow.gameObject, 66f);
+            var modeLayout = modeRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            modeLayout.spacing = 10f;
+            modeLayout.childAlignment = TextAnchor.MiddleCenter;
+            modeLayout.childControlWidth = true;
+            modeLayout.childControlHeight = true;
+            modeLayout.childForceExpandWidth = true;
+            modeLayout.childForceExpandHeight = false;
+            string[] modeNames = { "点按 · 固定时长", "按住 · 松手结束" };
+            _recordModeButtons = new Button[modeNames.Length];
+            _recordModeLabels = new Text[modeNames.Length];
+            for (int i = 0; i < modeNames.Length; i++)
+            {
+                int idx = i;
+                var b = Ui.Button(modeRow, modeNames[i], UiTheme.Card, UiTheme.InkDim, 20);
+                Ui.Size(b.gameObject, 62f);
+                b.onClick.AddListener(delegate { SelectRecordMode(idx == 1); });
+                _recordModeButtons[i] = b;
+                _recordModeLabels[i] = b.GetComponentInChildren<Text>();
+            }
+
+            AddLabel(content, "固定时长", 26, UiTheme.Ink, FontStyle.Bold);
+            var durationHint = AddLabel(content, "点按模式的录音长度，也是按住模式的最长时间。", 21, UiTheme.Muted);
+            Ui.Size(durationHint.gameObject, 30f);
+
+            var durationRow = Ui.Rect("RecordDurationRow", content);
+            Ui.Size(durationRow.gameObject, 62f);
+            var durationLayout = durationRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            durationLayout.spacing = 8f;
+            durationLayout.childAlignment = TextAnchor.MiddleCenter;
+            durationLayout.childControlWidth = true;
+            durationLayout.childControlHeight = true;
+            durationLayout.childForceExpandWidth = true;
+            durationLayout.childForceExpandHeight = false;
+            _durationButtons = new Button[SettingsStore.RecordSecondOptions.Length];
+            _durationLabels = new Text[SettingsStore.RecordSecondOptions.Length];
+            for (int i = 0; i < SettingsStore.RecordSecondOptions.Length; i++)
+            {
+                int seconds = SettingsStore.RecordSecondOptions[i];
+                var b = Ui.Button(durationRow, seconds + " 秒", UiTheme.Card, UiTheme.InkDim, 20);
+                Ui.Size(b.gameObject, 58f);
+                b.onClick.AddListener(delegate { SelectRecordSeconds(seconds); });
+                _durationButtons[i] = b;
+                _durationLabels[i] = b.GetComponentInChildren<Text>();
+            }
+
             Ui.Spacer(content, 10f);
 #if BABYCRYLM_PLAY_STORE
             AddLabel(content, "完全离线", 30, UiTheme.Ink, FontStyle.Bold);
@@ -195,6 +247,20 @@ namespace BabyCryLM
             RefreshSettingsUi();
         }
 
+        private void SelectRecordMode(bool hold)
+        {
+            SettingsStore.HoldToRecord = hold;
+            RefreshSettingsUi();
+            RefreshRecordingHint();
+        }
+
+        private void SelectRecordSeconds(int seconds)
+        {
+            SettingsStore.RecordSeconds = seconds;
+            RefreshSettingsUi();
+            RefreshRecordingHint();
+        }
+
         private void RefreshSettingsUi()
         {
             if (_cloudToggleText != null)
@@ -218,6 +284,32 @@ namespace BabyCryLM
             }
             if (_ageChipText != null)
                 _ageChipText.text = "宝宝 " + SettingsStore.AgeLabels[SettingsStore.AgeGroup];
+
+            if (_recordModeButtons != null)
+            {
+                bool hold = SettingsStore.HoldToRecord;
+                for (int i = 0; i < _recordModeButtons.Length; i++)
+                {
+                    bool on = (i == 1) == hold;
+                    var img = _recordModeButtons[i].GetComponent<Image>();
+                    if (img != null) img.color = on ? UiTheme.Accent : UiTheme.Card;
+                    if (_recordModeLabels[i] != null)
+                        _recordModeLabels[i].color = on ? UiTheme.Hex("#2B1B0D") : UiTheme.InkDim;
+                }
+            }
+
+            if (_durationButtons != null)
+            {
+                int seconds = SettingsStore.RecordSeconds;
+                for (int i = 0; i < _durationButtons.Length; i++)
+                {
+                    bool on = SettingsStore.RecordSecondOptions[i] == seconds;
+                    var img = _durationButtons[i].GetComponent<Image>();
+                    if (img != null) img.color = on ? UiTheme.Accent : UiTheme.Card;
+                    if (_durationLabels[i] != null)
+                        _durationLabels[i].color = on ? UiTheme.Hex("#2B1B0D") : UiTheme.InkDim;
+                }
+            }
         }
 
         private void ClearFromSettings()

@@ -166,6 +166,8 @@ namespace BabyCryLM
             rr.sizeDelta = new Vector2(410f, 410f);
 
             _orbImage = Ui.Image("ListenOrb", t, UiTheme.Accent, UiTheme.Circle, Image.Type.Simple);
+            // Ui.Image disables raycasts by default; without this the orb never receives touches.
+            _orbImage.raycastTarget = true;
             _orbRoot = _orbImage.rectTransform;
             _orbRoot.anchorMin = _orbRoot.anchorMax = new Vector2(0.5f, 0.5f);
             _orbRoot.anchoredPosition = new Vector2(0f, 40f);
@@ -178,7 +180,9 @@ namespace BabyCryLM
             colors.highlightedColor = new Color(1.04f, 1.04f, 1.04f, 1f);
             colors.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
             button.colors = colors;
-            button.onClick.AddListener(OnOrbPressed);
+            var press = _orbImage.gameObject.AddComponent<OrbPress>();
+            press.Pressed += OnOrbDown;
+            press.Released += OnOrbUp;
 
             _orbLabel = Ui.Text("OrbLabel", _orbRoot, "轻触\n开始倾听", 42, UiTheme.Hex("#2B1B0D"),
                 TextAnchor.MiddleCenter, FontStyle.Bold);

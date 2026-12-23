@@ -17,7 +17,9 @@ namespace BabyCryLM
         private Mode _mode = Mode.Idle;
         private BabyCryResult _lastResult;
         private AcousticFeatures _lastFeatures;
-        private float _recordEndsAt;
+        private float _recordStartedAt;
+        private bool _holdRecording;
+        private Coroutine _recordRoutine;
         private float _phase;
         private float[] _barHeights;
         private Coroutine _toastRoutine;
@@ -62,6 +64,10 @@ namespace BabyCryLM
         private Text _cloudToggleText;
         private Button[] _ageButtons;
         private Text[] _ageButtonLabels;
+        private Button[] _recordModeButtons;
+        private Text[] _recordModeLabels;
+        private Button[] _durationButtons;
+        private Text[] _durationLabels;
         private InputField _endpointInput;
         private InputField _modelInput;
         private InputField _keyInput;
@@ -89,10 +95,23 @@ namespace BabyCryLM
                 else if (_historyPage != null && _historyPage.gameObject.activeSelf) ShowPage(false);
             }
 
-            if (_mode == Mode.Listening)
+            if (_mode == Mode.Listening && _countdownText != null)
             {
-                float remain = Mathf.Max(0f, _recordEndsAt - Time.realtimeSinceStartup);
-                if (_countdownText != null) _countdownText.text = "还剩 " + Mathf.CeilToInt(remain) + " 秒";
+                if (_recorder != null && _recorder.IsStarting)
+                {
+                    _countdownText.text = _recorder.Status ?? "正在启动麦克风…";
+                }
+                else if (_holdRecording)
+                {
+                    float elapsed = _recorder != null ? _recorder.Elapsed : 0f;
+                    _countdownText.text = "已录 " + elapsed.ToString("0.0") + " 秒 · 松手结束";
+                }
+                else
+                {
+                    float elapsed = _recorder != null ? _recorder.Elapsed : 0f;
+                    float remain = Mathf.Max(0f, SettingsStore.RecordSeconds - elapsed);
+                    _countdownText.text = "还剩 " + Mathf.CeilToInt(remain) + " 秒";
+                }
             }
 
             AnimateOrb();
@@ -143,14 +162,15 @@ namespace BabyCryLM
             {
                 case Mode.Idle:
                     _orbImage.color = UiTheme.Accent;
-                    _orbLabel.text = "轻触\n开始倾听";
-                    _statusText.text = "录 6 秒，我会把哭声翻译成一句人话";
+                    RefreshRecordingHint();
                     _countdownText.text = "";
                     break;
                 case Mode.Listening:
                     _orbImage.color = UiTheme.AccentDeep;
                     _orbLabel.text = "正在\n听…";
-                    _statusText.text = "保持安静，把手机靠近宝宝";
+                    _statusText.text = _holdRecording
+                        ? "保持安静，松手后开始分析"
+                        : "保持安静，把手机靠近宝宝";
                     break;
                 case Mode.Analyzing:
                     _orbImage.color = UiTheme.MintDeep;
@@ -160,7 +180,7 @@ namespace BabyCryLM
                     break;
                 case Mode.Result:
                     _orbImage.color = UiTheme.Accent;
-                    _orbLabel.text = "再听\n一次";
+                    RefreshRecordingHint();
                     _statusText.text = "结果只是可能性，请结合宝宝状态判断";
                     _countdownText.text = "";
                     break;
@@ -168,15 +188,59 @@ namespace BabyCryLM
             if (_demoButton != null) _demoButton.interactable = mode != Mode.Analyzing && mode != Mode.Listening;
         }
 
-        public void OnOrbPressed()
+        private void RefreshRecordingHint()
         {
+            if (_orbLabel == null || _statusText == null) return;
+            bool hold = SettingsStore.HoldToRecord;
+            if (_mode == Mode.Idle)
+            {
+                _orbLabel.text = hold ? "按住\n开始倾听" : "点按\n开始倾听";
+                _statusText.text = hold
+                    ? "按住 2 到 3 秒，松手后开始分析"
+                    : "点一下录 " + SettingsStore.RecordSeconds + " 秒，我会把哭声翻译成一句人话";
+            }
+            else if (_mode == Mode.Result)
+            {
+                _orbLabel.text = hold ? "按住\n再听一次" : "再听\n一次";
+            }
+        }
+
+        public void OnOrbDown()
+        {
+            if (_mode == Mode.Analyzing) return;
             if (_mode == Mode.Listening)
             {
-                if (_recorder != null) _recorder.Cancel();
+                // A second tap ends a fixed-duration recording early. In hold mode
+                // the release handles it, so pressing again does nothing.
+                if (!_holdRecording && _recorder != null) _recorder.Cancel();
                 return;
             }
-            if (_mode == Mode.Analyzing) return;
-            StartCoroutine(RecordRoutine());
+            if (_recordRoutine != null) return;
+            _holdRecording = SettingsStore.HoldToRecord;
+            _recordStartedAt = Time.realtimeSinceStartup;
+            _recordRoutine = StartCoroutine(RecordRoutine());
+        }
+
+        public void OnOrbUp()
+        {
+            if (_mode != Mode.Listening || !_holdRecording || _recorder == null) return;
+            if (_recorder.IsStarting)
+            {
+                // A permission prompt or a slow microphone start can steal focus and
+                // deliver a synthetic pointer-up. Ask for another press instead of
+                // ending with a broken short recording.
+                _recorder.Cancel();
+                ShowToast("麦克风还在启动，请再按住 2 到 3 秒。");
+                return;
+            }
+            float held = Time.realtimeSinceStartup - _recordStartedAt;
+            if (held < BabyCryRecorder.MinSeconds)
+            {
+                if (_recorder != null) _recorder.Cancel();
+                ShowToast("按得有点短，按住 2 到 3 秒再松手。");
+                return;
+            }
+            if (_recorder != null) _recorder.Stop();
         }
 
         private IEnumerator RecordRoutine()
@@ -184,11 +248,12 @@ namespace BabyCryLM
             int age = SettingsStore.AgeGroup;
             if (_ageChipText != null) _ageChipText.text = "宝宝 " + SettingsStore.AgeLabels[age];
             SetMode(Mode.Listening);
-            _recordEndsAt = Time.realtimeSinceStartup + 6f;
+            int seconds = SettingsStore.RecordSeconds;
 
             AudioClip clip = null;
             string error = null;
-            yield return _recorder.Record(6f, delegate(AudioClip c, string e) { clip = c; error = e; });
+            yield return _recorder.Record(seconds, delegate(AudioClip c, string e) { clip = c; error = e; });
+            _recordRoutine = null;
 
             if (!string.IsNullOrEmpty(error))
             {
