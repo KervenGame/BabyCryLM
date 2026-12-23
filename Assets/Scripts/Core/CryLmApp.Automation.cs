@@ -7,6 +7,7 @@ namespace CryLM
     public partial class CryLmApp
     {
         private string _screenshotPath;
+        private string _screenshotPage;
 
         private void Start()
         {
@@ -17,6 +18,8 @@ namespace CryLM
                 if (args[i] == "--crylm-demo") demo = true;
                 if (args[i].StartsWith("--crylm-screenshot="))
                     _screenshotPath = args[i].Substring("--crylm-screenshot=".Length);
+                if (args[i].StartsWith("--crylm-screenshot-page="))
+                    _screenshotPage = args[i].Substring("--crylm-screenshot-page=".Length);
             }
             if (demo || !string.IsNullOrEmpty(_screenshotPath)) Application.runInBackground = true;
             if (demo) StartCoroutine(DemoRoutine());
@@ -25,7 +28,10 @@ namespace CryLM
 
         private IEnumerator ScreenshotRoutine()
         {
-            yield return new WaitForSecondsRealtime(3.2f);
+            yield return new WaitForSecondsRealtime(1.35f);
+            if (_screenshotPage == "history") ShowPage(true);
+            else if (_screenshotPage == "settings") OpenSettings();
+            yield return new WaitForSecondsRealtime(1.6f);
             string path = _screenshotPath;
             if (string.IsNullOrEmpty(path)) path = Path.Combine(Application.persistentDataPath, "crylm.png");
             string dir = Path.GetDirectoryName(path);

@@ -68,6 +68,9 @@ Navigation is a two-page layout: translation and local history. Settings is an o
 
 ## Cloud boundary
 
+The Google Play build compiles with `CRYLM_PLAY_STORE`: the cloud settings UI is hidden and `CanUseCloud` is forced false. The notes below describe the open-source/self-built variant.
+
+
 Cloud enhancement is optional and off by default. The request contains:
 
 - the local intent label and confidence

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
@@ -30,8 +31,8 @@ namespace CryLM.Editor
             PlayerSettings.colorSpace = ColorSpace.Gamma;
             PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.kervengame.crylm");
             PlayerSettings.Android.bundleVersionCode = 1;
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
-            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
+            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel36;
             PlayerSettings.Android.forceInternetPermission = true;
             PlayerSettings.Android.forceSDCardPermission = false;
             PlayerSettings.Android.useCustomKeystore = false;
@@ -86,12 +87,155 @@ namespace CryLM.Editor
             Debug.Log("WINDOWS_BUILD=" + report.summary.result + " path=" + Path.GetFullPath("Builds/Windows/CryLM.exe"));
             EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 7);
         }
+        [MenuItem("CryLM/Build Windows Play Screenshot Build")]
+        public static void BuildWindowsPlayScreenshotBuild()
+        {
+            string old = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Standalone);
+            try
+            {
+                PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.Standalone,
+                    string.IsNullOrEmpty(old) ? "CRYLM_PLAY_STORE" : old + ";CRYLM_PLAY_STORE");
+                SetupProject();
+                Directory.CreateDirectory("Builds/Windows");
+                var options = new BuildPlayerOptions
+                {
+                    scenes = new[] { ScenePath },
+                    locationPathName = "Builds/Windows/CryLM.exe",
+                    target = BuildTarget.StandaloneWindows64,
+                    options = BuildOptions.None
+                };
+                var report = BuildPipeline.BuildPlayer(options);
+                Debug.Log("WINDOWS_PLAY_BUILD=" + report.summary.result);
+                EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 7);
+            }
+            finally
+            {
+                PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.Standalone, old);
+            }
+        }
+
+        [MenuItem("CryLM/Build Play AAB")]
+        public static void BuildPlayBundle()
+        {
+            BuildAndroidRelease(true);
+        }
+
+        [MenuItem("CryLM/Build Signed Release APK")]
+        public static void BuildSignedReleaseApk()
+        {
+            BuildAndroidRelease(false);
+        }
+
+        private static void BuildAndroidRelease(bool appBundle)
+        {
+            string previousDefines = null;
+            try
+            {
+                SetupProject();
+                previousDefines = SetPlayStoreDefine(appBundle);
+                ApplyReleaseSigning();
+                PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel36;
+                PlayerSettings.Android.forceInternetPermission = !appBundle;
+                PlayerSettings.Android.bundleVersionCode = 1;
+                PlayerSettings.bundleVersion = "1.0.0";
+                PlayerSettings.Android.targetArchitectures = appBundle
+                    ? AndroidArchitecture.ARM64
+                    : (AndroidArchitecture.ARM64 | AndroidArchitecture.X86_64);
+                EditorUserBuildSettings.buildAppBundle = appBundle;
+
+                Directory.CreateDirectory("dist");
+                string output = appBundle ? "dist/CryLM-1.0.0.aab" : "dist/CryLM-1.0.0-release.apk";
+                var options = new BuildPlayerOptions
+                {
+                    scenes = new[] { ScenePath },
+                    locationPathName = output,
+                    target = BuildTarget.Android,
+                    options = BuildOptions.None
+                };
+                var report = BuildPipeline.BuildPlayer(options);
+                RestoreDefines(previousDefines);
+                if (report.summary.result != BuildResult.Succeeded)
+                {
+                    Debug.LogError("Signed Android build failed: " + report.summary.result);
+                    EditorApplication.Exit(2);
+                    return;
+                }
+                Debug.Log(appBundle ? "PLAY_AAB=" : "RELEASE_APK=");
+                Debug.Log(Path.GetFullPath(output));
+                Debug.Log("SIGNED_BYTES=" + new FileInfo(output).Length);
+                EditorApplication.Exit(0);
+            }
+            catch (Exception ex)
+            {
+                RestoreDefines(previousDefines);
+                Debug.LogException(ex);
+                EditorApplication.Exit(3);
+            }
+        }
+
+        private static string SetPlayStoreDefine(bool enabled)
+        {
+            string old = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Android);
+            var list = new List<string>(old.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
+            list.Remove("CRYLM_PLAY_STORE");
+            if (enabled) list.Add("CRYLM_PLAY_STORE");
+            PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.Android, string.Join(";", list));
+            return old;
+        }
+
+        private static void RestoreDefines(string defines)
+        {
+            if (defines != null)
+                PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.Android, defines);
+        }
+
+        private static void ApplyReleaseSigning()
+        {
+            string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+            string propsPath = Path.Combine(root, ".signing", "keystore.properties");
+            if (!File.Exists(propsPath))
+                throw new FileNotFoundException("Missing release signing properties. See docs/RELEASE_SIGNING.md.", propsPath);
+
+            var values = new System.Collections.Generic.Dictionary<string, string>();
+            foreach (string raw in File.ReadAllLines(propsPath))
+            {
+                string line = raw.Trim();
+                if (line.Length == 0 || line.StartsWith("#")) continue;
+                int eq = line.IndexOf('=');
+                if (eq <= 0) continue;
+                values[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
+            }
+
+            string storeFile;
+            string storePass;
+            string keyAlias;
+            string keyPass;
+            if (!values.TryGetValue("storeFile", out storeFile) ||
+                !values.TryGetValue("storePassword", out storePass) ||
+                !values.TryGetValue("keyAlias", out keyAlias) ||
+                !values.TryGetValue("keyPassword", out keyPass))
+                throw new InvalidDataException("Release signing properties are incomplete.");
+
+            string keystore = Path.GetFullPath(Path.Combine(root, storeFile));
+            if (!File.Exists(keystore))
+                throw new FileNotFoundException("Release keystore not found.", keystore);
+
+            PlayerSettings.Android.useCustomKeystore = true;
+            PlayerSettings.Android.keystoreName = keystore;
+            PlayerSettings.Android.keystorePass = storePass;
+            PlayerSettings.Android.keyaliasName = keyAlias;
+            PlayerSettings.Android.keyaliasPass = keyPass;
+            Debug.Log("Release signing configured for alias " + keyAlias + ".");
+        }
+
         [MenuItem("CryLM/Build Android APK")]
         public static void BuildAndroid()
         {
             try
             {
                 SetupProject();
+                SetPlayStoreDefine(false);
+                PlayerSettings.Android.forceInternetPermission = true;
                 Directory.CreateDirectory("Builds/Android");
                 string output = "Builds/Android/CryLM-1.0.0.apk";
                 var options = new BuildPlayerOptions

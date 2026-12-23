@@ -1,5 +1,6 @@
 # Unity generated
 [Ll]ibrary/
+.utmp/
 [Tt]emp/
 [Oo]bj/
 [Bb]uild/
@@ -32,6 +33,7 @@ Thumbs.db
 desktop.ini
 
 # Build artifacts and secrets
+.signing/
 dist/
 *.apk
 *.aab
@@ -46,3 +48,5 @@ local.properties
 Tools/NotoSansCJKsc-Regular.otf
 Tools/ui-glyphs.txt
 Tools/__pycache__/
+# Local Play validation tool
+Tools/bundletool-all-*.jar

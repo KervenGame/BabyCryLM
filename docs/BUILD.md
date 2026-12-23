@@ -2,11 +2,11 @@
 
 ## Requirements
 
-- Unity **2022.3.33f1**
+- Unity **6000.5.6f1**
 - Android Build Support with:
-  - Android SDK
+  - Android SDK platform 36 and build-tools 36
   - Android NDK
-  - OpenJDK
+  - OpenJDK 17
 - Windows, macOS, or Linux with the Unity editor installed.
 
 The project uses uGUI and runs with the built-in render pipeline. It does not require URP, HDRP, TextMeshPro, or any external asset.
@@ -30,24 +30,37 @@ Unity.exe -batchmode -nographics -projectPath . `
 
 Look for `VALIDATION_OK`. It checks the synthetic demo, the C# classifier, and silence rejection.
 
-## Build APK
+## Build Google Play AAB
+
+Create the local upload keystore once (see `docs/RELEASE_SIGNING.md`), then:
 
 ```powershell
 Unity.exe -batchmode -nographics -projectPath . `
-  -executeMethod CryLM.Editor.CryLmProjectBuilder.BuildAndroid `
-  -logFile Logs/build-android.log
+  -executeMethod CryLM.Editor.CryLmProjectBuilder.BuildPlayBundle `
+  -logFile Logs/build-play-aab.log -quit
 ```
 
-Output: `Builds/Android/CryLM-1.0.0.apk`.
+Output: `dist/CryLM-1.0.0.aab`.
 
-The builder sets:
+The Play builder sets:
 
 - package: `com.kervengame.crylm`
-- portrait orientation
-- min SDK 23
-- ARM64 + x86_64
+- target SDK 36
+- min SDK 26
+- ARM64 only
 - IL2CPP release
-- Internet permission for the optional cloud feature
+- `CRYLM_PLAY_STORE` define: cloud UI hidden, no network
+- upload-key signing from `.signing/keystore.properties`
+
+## Build a signed release APK (side-loading / QA)
+
+```powershell
+Unity.exe -batchmode -nographics -projectPath . `
+  -executeMethod CryLM.Editor.CryLmProjectBuilder.BuildSignedReleaseApk `
+  -logFile Logs/build-release-apk.log -quit
+```
+
+Output: `dist/CryLM-1.0.0-release.apk`.
 
 The x86_64 slice exists so the APK can run in an emulator. For a store release, you can remove x86_64 and use a proper release keystore.
 
@@ -62,6 +75,8 @@ The repository build uses Unity’s debug signing so it can be installed directl
 - [ ] Microphone permission prompt works
 - [ ] Demo result is `hunger`
 - [ ] Airplane mode still produces a result
-- [ ] Cloud disabled by default
-- [ ] APK contains no personal API key
+- [ ] Play AAB has no cloud UI and no INTERNET permission
+- [ ] AAB/APK contain no personal API key
+- [ ] targetSdk is 36
+- [ ] AAB is signed by the upload key
 - [ ] README and privacy docs match the build

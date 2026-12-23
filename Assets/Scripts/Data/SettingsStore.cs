@@ -46,8 +46,12 @@ namespace CryLM
         {
             get
             {
+#if CRYLM_PLAY_STORE
+                return false;
+#else
                 return CloudEnabled && !string.IsNullOrWhiteSpace(ApiKey) &&
                        Endpoint.StartsWith("https://");
+#endif
             }
         }
     }

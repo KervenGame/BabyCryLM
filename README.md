@@ -7,12 +7,14 @@
 **把婴儿哭声，翻译成一句人类能懂的话。**<br>
 一个完全离线可用的 Unity Android 应用：录 6 秒哭声，提取声学特征，猜一个照护需求，再用一句温柔的中文说出来。
 
-[![Unity](https://img.shields.io/badge/Unity-2022.3.33f1-111827?style=flat-square&logo=unity)](https://unity.com/)
-[![Android](https://img.shields.io/badge/Android-API%2023%2B-3DDC84?style=flat-square&logo=android)](https://developer.android.com/)
+[![Unity](https://img.shields.io/badge/Unity-6000.5.6f1-111827?style=flat-square&logo=unity)](https://unity.com/)
+[![Android](https://img.shields.io/badge/Android-API%2026%2B-3DDC84?style=flat-square&logo=android)](https://developer.android.com/)
 [![License](https://img.shields.io/badge/license-MIT-F7F2EA?style=flat-square)](LICENSE)
 [![Offline first](https://img.shields.io/badge/audio-never%20uploaded-7BE0C3?style=flat-square)](#隐私)
 
 [下载 APK](https://github.com/KervenGame/CryLM/releases/latest) ·
+[Google Play 上架清单](docs/PLAY_STORE.md) ·
+[签名](docs/RELEASE_SIGNING.md) ·
 [架构](docs/ARCHITECTURE.md) ·
 [模型卡](docs/MODEL_CARD.md) ·
 [构建](docs/BUILD.md) ·
@@ -65,17 +67,17 @@
 
 ### 从源码构建
 
-需要 **Unity 2022.3.33f1** 和 Android Build Support（SDK/NDK/OpenJDK）。
+需要 **Unity 6000.5.6f1** 和 Android Build Support（SDK 36 / NDK / OpenJDK 17）。
 
 ```powershell
-# 用 Unity Hub 打开这个目录，或命令行：
-Unity.exe -projectPath . -executeMethod CryLM.Editor.CryLmProjectBuilder.BuildAndroid -quit
+# Google Play AAB（targetSdk 36，upload key 签名）
+Unity.exe -batchmode -nographics -projectPath . -executeMethod CryLM.Editor.CryLmProjectBuilder.BuildPlayBundle -logFile Logs/build-play-aab.log -quit
 
-# APK 输出：
-# Builds/Android/CryLM-1.0.0.apk
+# AAB 输出：
+# dist/CryLM-1.0.0.aab
 ```
 
-也可以打开 Unity 后使用菜单 `CryLM → Build Android APK`。
+也可以打开 Unity 后使用菜单 `CryLM → Build Play AAB`，或 `CryLM → Build Signed Release APK`。签名和 Play Console 步骤见 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md) 与 [docs/PLAY_STORE.md](docs/PLAY_STORE.md)。
 
 ### 重新训练边缘模型
 
@@ -85,6 +87,14 @@ python Tools/train_synthetic.py --per-class 320
 ```
 
 模型会写到 `Assets/Resources/Models/crylm_model.json`，Unity 启动时直接加载。训练数据全部由 `Tools/train_synthetic.py` 合成，**不包含任何真实婴儿录音**。
+
+## Google Play 版本
+
+- targetSdk **36**，minSdk **26**，ARM64 AAB。
+- Google Play 构建隐藏云端润色入口，**完全离线、无网络请求**。
+- 使用独立 upload key + Google Play App Signing；`.signing/` 永远不会提交到仓库。
+- 上架字段、Data safety、内容分级、测试路径见 [docs/PLAY_STORE.md](docs/PLAY_STORE.md)。
+- 自托管隐私政策页面：[docs/privacy-policy.html](docs/privacy-policy.html)。
 
 ## 工作方式
 

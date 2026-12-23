@@ -11,9 +11,15 @@
 ## Permissions
 
 - `RECORD_AUDIO`: required to hear the cry.
-- `INTERNET`: declared for the optional cloud wording feature and Android build defaults. The app does not make a network request unless you enable cloud enhancement and enter an endpoint and key.
+- `RECORD_AUDIO`: required to hear the cry.
+- `INTERNET`: used only by open-source builds for the optional cloud wording feature. The Google Play build hides that feature and is fully offline.
 
-## Optional cloud enhancement
+## Build variants
+
+- **Google Play build:** cloud wording UI is removed, cloud calls are disabled, and no network request is made. Data Safety can be answered as “no data collected or shared.”
+- **Open-source/self-built APK:** optional cloud wording is available and off by default.
+
+## Optional cloud enhancement (open-source build)
 
 When enabled, the app sends a JSON summary to the endpoint you configure:
 

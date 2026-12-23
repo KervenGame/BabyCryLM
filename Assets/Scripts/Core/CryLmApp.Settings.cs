@@ -22,7 +22,11 @@ namespace CryLM
             pr.anchorMin = pr.anchorMax = new Vector2(0.5f, 0.5f);
             pr.pivot = new Vector2(0.5f, 0.5f);
             pr.anchoredPosition = Vector2.zero;
+#if CRYLM_PLAY_STORE
+            pr.sizeDelta = new Vector2(966f, 1280f);
+#else
             pr.sizeDelta = new Vector2(966f, 1560f);
+#endif
 
             var title = Ui.Text("Title", pr, "设置与隐私", 42, UiTheme.Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
             var tr = title.rectTransform;
@@ -76,6 +80,15 @@ namespace CryLM
             }
 
             Ui.Spacer(content, 10f);
+#if CRYLM_PLAY_STORE
+            AddLabel(content, "完全离线", 30, UiTheme.Ink, FontStyle.Bold);
+            var offline = Ui.Panel(content, UiTheme.Alpha(UiTheme.MintDeep, 0.16f), false);
+            Ui.Size(offline.gameObject, 150f);
+            var offlineText = Ui.Text("Text", offline.transform,
+                "Google Play 版本不包含云端润色，也不会发起任何网络请求。\n录音只在内存中分析，分析后立即丢弃。",
+                22, UiTheme.Mint, TextAnchor.MiddleLeft);
+            Ui.Stretch((RectTransform)offlineText.transform, 24f, 16f, 24f, 16f);
+#else
             AddLabel(content, "云端润色（可选）", 30, UiTheme.Ink, FontStyle.Bold);
             var cloudHint = AddLabel(content,
                 "默认完全离线。开启后只发送声学摘要与本地判断，不发送录音。\n需要 OpenAI 兼容的 Chat Completions 接口。",
@@ -105,6 +118,7 @@ namespace CryLM
                 "不要把带密钥的安装包公开分发。正式上线时，请把请求放到自己的后端，手机端只持有短期令牌。",
                 21, UiTheme.Accent, TextAnchor.MiddleLeft);
             Ui.Stretch((RectTransform)warn.transform, 24f, 12f, 24f, 12f);
+#endif
 
             Ui.Spacer(content, 8f);
             AddLabel(content, "本地数据", 28, UiTheme.Ink, FontStyle.Bold);
@@ -114,6 +128,10 @@ namespace CryLM
                 "录音只在本机内存中分析，分析后立即丢弃。\n历史记录只保存翻译文字、置信度和你点的反馈。\n没有任何训练数据会自动上传。",
                 22, UiTheme.InkDim, TextAnchor.MiddleLeft);
             Ui.Stretch((RectTransform)ptext.transform, 24f, 18f, 24f, 18f);
+
+            var policy = Ui.Button(content, "打开在线隐私政策", UiTheme.Card, UiTheme.Mint, 22);
+            Ui.Size(policy.gameObject, 62f);
+            policy.onClick.AddListener(delegate { Application.OpenURL("https://kervengame.github.io/CryLM/privacy-policy.html"); });
 
             var clear = Ui.Button(content, "清空本机历史记录", UiTheme.Alpha(UiTheme.Danger, 0.16f), UiTheme.Danger, 22);
             Ui.Size(clear.gameObject, 64f);
@@ -137,9 +155,11 @@ namespace CryLM
         private void OpenSettings()
         {
             if (_settingsOverlay == null) return;
-            _endpointInput.text = SettingsStore.Endpoint;
-            _modelInput.text = SettingsStore.Model;
-            _keyInput.text = SettingsStore.ApiKey;
+#if !CRYLM_PLAY_STORE
+            if (_endpointInput != null) _endpointInput.text = SettingsStore.Endpoint;
+            if (_modelInput != null) _modelInput.text = SettingsStore.Model;
+            if (_keyInput != null) _keyInput.text = SettingsStore.ApiKey;
+#endif
             RefreshSettingsUi();
             _settingsOverlay.SetActive(true);
         }
@@ -147,9 +167,11 @@ namespace CryLM
         private void CloseSettings()
         {
             if (_settingsOverlay == null || !_settingsOverlay.activeSelf) return;
-            SettingsStore.Endpoint = CleanInput(_endpointInput.text, "https://api.openai.com/v1/chat/completions");
-            SettingsStore.Model = CleanInput(_modelInput.text, "gpt-4o-mini");
-            SettingsStore.ApiKey = (_keyInput.text ?? "").Trim();
+#if !CRYLM_PLAY_STORE
+            if (_endpointInput != null) SettingsStore.Endpoint = CleanInput(_endpointInput.text, "https://api.openai.com/v1/chat/completions");
+            if (_modelInput != null) SettingsStore.Model = CleanInput(_modelInput.text, "gpt-4o-mini");
+            if (_keyInput != null) SettingsStore.ApiKey = (_keyInput.text ?? "").Trim();
+#endif
             _settingsOverlay.SetActive(false);
             ShowToast("设置已保存在本机。");
         }
