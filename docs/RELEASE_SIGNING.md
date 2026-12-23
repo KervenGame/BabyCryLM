@@ -35,7 +35,7 @@ Unity.exe -batchmode -nographics -projectPath . `
 Output:
 
 ```text
-dist/BabyCryLM-1.0.0.aab
+dist/BabyCryLM-1.0.1.aab
 ```
 
 The builder reads the passwords from `.signing/keystore.properties` and never logs them. The Google Play build also sets:
@@ -49,8 +49,8 @@ The builder reads the passwords from `.signing/keystore.properties` and never lo
 ## Verify
 
 ```powershell
-jarsigner -verify -verbose -certs dist/BabyCryLM-1.0.0.aab
-bundletool validate --bundle=dist/BabyCryLM-1.0.0.aab
+jarsigner -verify -verbose -certs dist/BabyCryLM-1.0.1.aab
+bundletool validate --bundle=dist/BabyCryLM-1.0.1.aab
 ```
 
 Check the certificate SHA-256 matches the upload-key fingerprint above. The AAB is signed with APK Signature Scheme v1/JAR signing inside the bundle; `jarsigner` is the relevant verifier.
@@ -63,11 +63,11 @@ Check the certificate SHA-256 matches the upload-key fingerprint above. The AAB 
 - Never reuse this key for unrelated apps.
 ## Current Play artifact
 
-- File: `dist/BabyCryLM-1.0.0.aab`
-- Size: 28,806,783 bytes
-- SHA-256: `988BDE4D73B38D4A1A6A85EF1F878D90E137F45F1400C668BE5768867166044D`
+- File: `dist/BabyCryLM-1.0.1.aab`
+- Size: 28,813,771 bytes
+- SHA-256: `74A20B9D5460EF178ADB33C7EEE5205172A8A40FD4640B1168F6B9FDF82B42E0`
 - package: `com.kervengame.babycrylm`
-- versionCode: `1`
+- versionCode: `2`
 - targetSdk: `36`
 - minSdk: `26`
 - ABI: `arm64-v8a`

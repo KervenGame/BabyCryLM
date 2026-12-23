@@ -74,7 +74,7 @@
 Unity.exe -batchmode -nographics -projectPath . -executeMethod BabyCryLM.Editor.BabyCryLMProjectBuilder.BuildPlayBundle -logFile Logs/build-play-aab.log -quit
 
 # AAB 输出：
-# dist/BabyCryLM-1.0.0.aab
+# dist/BabyCryLM-1.0.1.aab
 ```
 
 也可以打开 Unity 后使用菜单 `BabyCryLM → Build Play AAB`，或 `BabyCryLM → Build Signed Release APK`。签名和 Play Console 步骤见 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md) 与 [docs/PLAY_STORE.md](docs/PLAY_STORE.md)。

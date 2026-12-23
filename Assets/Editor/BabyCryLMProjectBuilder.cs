@@ -11,6 +11,9 @@ namespace BabyCryLM.Editor
     public static class BabyCryLMProjectBuilder
     {
         private const string ScenePath = "Assets/Scenes/Main.unity";
+        private const string VersionName = "1.0.1";
+        private const int VersionCode = 2;
+        private const string ArtifactBase = "BabyCryLM-" + VersionName;
 
         [MenuItem("BabyCryLM/Setup Project")]
         public static void SetupProject()
@@ -25,12 +28,12 @@ namespace BabyCryLM.Editor
 
             PlayerSettings.companyName = "KervenGame";
             PlayerSettings.productName = "BabyCryLM";
-            PlayerSettings.bundleVersion = "1.0.0";
+            PlayerSettings.bundleVersion = VersionName;
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.use32BitDisplayBuffer = true;
             PlayerSettings.colorSpace = ColorSpace.Gamma;
             PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.kervengame.babycrylm");
-            PlayerSettings.Android.bundleVersionCode = 1;
+            PlayerSettings.Android.bundleVersionCode = VersionCode;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel36;
             PlayerSettings.Android.forceInternetPermission = true;
@@ -136,15 +139,17 @@ namespace BabyCryLM.Editor
                 ApplyReleaseSigning();
                 PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel36;
                 PlayerSettings.Android.forceInternetPermission = !appBundle;
-                PlayerSettings.Android.bundleVersionCode = 1;
-                PlayerSettings.bundleVersion = "1.0.0";
+                PlayerSettings.Android.bundleVersionCode = VersionCode;
+                PlayerSettings.bundleVersion = VersionName;
                 PlayerSettings.Android.targetArchitectures = appBundle
                     ? AndroidArchitecture.ARM64
                     : (AndroidArchitecture.ARM64 | AndroidArchitecture.X86_64);
                 EditorUserBuildSettings.buildAppBundle = appBundle;
 
                 Directory.CreateDirectory("dist");
-                string output = appBundle ? "dist/BabyCryLM-1.0.0.aab" : "dist/BabyCryLM-1.0.0-release.apk";
+                string output = appBundle
+                    ? "dist/" + ArtifactBase + ".aab"
+                    : "dist/" + ArtifactBase + "-release.apk";
                 var options = new BuildPlayerOptions
                 {
                     scenes = new[] { ScenePath },
@@ -237,7 +242,7 @@ namespace BabyCryLM.Editor
                 SetPlayStoreDefine(false);
                 PlayerSettings.Android.forceInternetPermission = true;
                 Directory.CreateDirectory("Builds/Android");
-                string output = "Builds/Android/BabyCryLM-1.0.0.apk";
+                string output = "Builds/Android/" + ArtifactBase + ".apk";
                 var options = new BuildPlayerOptions
                 {
                     scenes = new[] { ScenePath },

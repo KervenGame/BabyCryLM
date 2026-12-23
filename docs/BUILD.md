@@ -40,7 +40,7 @@ Unity.exe -batchmode -nographics -projectPath . `
   -logFile Logs/build-play-aab.log -quit
 ```
 
-Output: `dist/BabyCryLM-1.0.0.aab`.
+Output: `dist/BabyCryLM-1.0.1.aab`.
 
 The Play builder sets:
 
@@ -60,7 +60,7 @@ Unity.exe -batchmode -nographics -projectPath . `
   -logFile Logs/build-release-apk.log -quit
 ```
 
-Output: `dist/BabyCryLM-1.0.0-release.apk`.
+Output: `dist/BabyCryLM-1.0.1-release.apk`.
 
 The x86_64 slice exists so the APK can run in an emulator. For a store release, you can remove x86_64 and use a proper release keystore.
 

@@ -3,13 +3,13 @@
 ## 当前目标
 
 - 包名：`com.kervengame.babycrylm`
-- 版本名：`1.0.0`
-- versionCode：`1`
+- 版本名：`1.0.1`
+- versionCode：`2`
 - targetSdk：**36**（Play 从 2026-08-31 起要求新应用和更新至少 API 36）
 - minSdk：`26`
 - ABI：`ARM64`（Google Play 版本）
 - 构建：Unity **6000.5.6f1**
-- AAB：`dist/BabyCryLM-1.0.0.aab`
+- AAB：`dist/BabyCryLM-1.0.1.aab`
 - 签名：upload key，加上 Google Play App Signing
 - Play 构建：完全离线，隐藏云端润色入口
 
@@ -30,11 +30,11 @@
 ## 2. 上传 AAB
 
 1. 先进入 **测试 → 内部测试**。
-2. 创建新版本，上传 `dist/BabyCryLM-1.0.0.aab`。
+2. 创建新版本，上传 `dist/BabyCryLM-1.0.1.aab`。
 3. 版本说明建议：
 
 ```text
-首个公开测试版本：6 秒哭声录音、离线声学分析、8 类照护提示、本地历史与反馈。
+1.0.1：修复录音圆球点击无响应；新增点按固定时长（3/5/6/8/10 秒）与按住录音、松手结束。
 所有分析默认在本机完成，不上传录音。
 ```
 
@@ -136,7 +136,7 @@ Google Play 对较新的个人开发者账号可能要求先完成封闭测试�
 
 ## 6. 发布前检查
 
-- [ ] `dist/BabyCryLM-1.0.0.aab` 已用 upload key 签名
+- [ ] `dist/BabyCryLM-1.0.1.aab` 已用 upload key 签名
 - [ ] AAB 的 targetSdk 为 36
 - [ ] 包名 `com.kervengame.babycrylm` 正确
 - [ ] 版本号未与 Play 上已有版本冲突

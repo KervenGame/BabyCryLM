@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 — 2026-12-23
 
 - Fix: the listen orb never received taps because its Image had raycastTarget disabled.
 - Recording now starts on pointer-down and stops on release, so touch input reacts immediately.
 - Add a configurable recording mode: tap for a fixed duration (3/5/6/8/10 s) or press and hold, releasing to analyse.
 - Show microphone startup/permission status and a clear hint when a hold is too short.
+- Bump versionName to 1.0.1 and versionCode to 2; the Android builder now keeps the version in one place.
 
 ## 1.0.0 — 2026-12-23
 
